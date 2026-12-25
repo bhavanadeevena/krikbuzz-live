@@ -6,5 +6,9 @@ import org.springframework.web.socket.config.annotation.*;
 public class WebSocketConfig implements WebSocketConfigurer {
  private final LiveSocketHandler handler;
  public WebSocketConfig(LiveSocketHandler h){handler=h;}
- public void registerWebSocketHandlers(WebSocketHandlerRegistry r){r.addHandler(handler,"/ws").setAllowedOrigins("*");}
+ public void registerWebSocketHandlers(WebSocketHandlerRegistry r){r.addHandler(handler, "/ws")
+    .setAllowedOrigins(
+        "https://bhavanadeevena.github.io",
+        "http://localhost:5173"
+    );}
 }

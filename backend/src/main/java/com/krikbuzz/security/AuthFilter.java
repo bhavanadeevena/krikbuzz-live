@@ -17,15 +17,16 @@ public class AuthFilter extends OncePerRequestFilter {
     public AuthFilter(JwtService jwt) {
         this.jwt = jwt;
     }
+@Override
+protected boolean shouldNotFilter(HttpServletRequest request) {
+    String path = request.getServletPath();
 
-    @Override
-    protected boolean shouldNotFilter(HttpServletRequest request) {
-        String path = request.getServletPath();
-
-        return path.equals("/api/health")
-                || path.equals("/api/auth/signup")
-                || path.equals("/api/auth/login");
-    }
+    return request.getMethod().equalsIgnoreCase("OPTIONS")
+            || path.equals("/api/health")
+            || path.equals("/api/auth/signup")
+            || path.equals("/api/auth/login")
+            || path.startsWith("/ws");
+}
 
     @Override
     protected void doFilterInternal(

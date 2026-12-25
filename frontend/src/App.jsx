@@ -1,7 +1,10 @@
 
 import React, { useEffect, useRef, useState } from 'react';
 
-const API = 'http://localhost:8080';
+// const API = 'http://localhost:8080';
+const API = 'https://krikbuzz-live-production-077b7279.up.railway.app';
+
+const WS = 'wss://krikbuzz-live-production-077b7279.up.railway.app';
 
 function readSavedUser() {
     try {
@@ -261,10 +264,9 @@ export default function App() {
                 return;
             }
 
-            const ws = new WebSocket(
-                `ws://localhost:8080/ws?matchId=${encodeURIComponent(matchId)}`
-            );
-
+           const ws = new WebSocket(
+    `${WS}/ws?matchId=${encodeURIComponent(matchId)}`
+);
             socket = ws;
 
             ws.onopen = () => {
